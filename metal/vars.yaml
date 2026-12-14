@@ -2,9 +2,9 @@ cluster_name: minilab
 cluster_endpoint: https://kube.cluster.ncraig.dev:6443
 lan_cidr_suffix: /20
 certSANs:
-- kube.cluster.ncraig.dev
+  - kube.cluster.ncraig.dev
 
-# renovate: image=ghcr.io/siderolabs/installer
+# renovate: image=ghcr.io/siderolabs/talos
 talos_version: "1.14.4"
 # renovate: image=registry.k8s.io/kube-apiserver
 kubernetes_version: "1.37.3"

@@ -1,17 +1,16 @@
 _common_pod_settings: &common_pod_settings
 
-
 loki:
   loki:
     schemaConfig:
       configs:
-      - from: 2025-01-01
-        store: tsdb
-        object_store: s3
-        schema: v13
-        index:
-          prefix: loki_index_
-          period: 24h
+        - from: 2025-01-01
+          store: tsdb
+          object_store: s3
+          schema: v13
+          index:
+            prefix: loki_index_
+            period: 24h
 
     storage-config:
       aws:
@@ -59,11 +58,13 @@ loki:
 
   singleBinary:
     replicas: 3
+    persistence:
+      size: 20Gi
     extraEnvFrom:
-    - secretRef:
-        name: s3-key
+      - secretRef:
+          name: s3-key
     extraArgs:
-    - -config.expand-env=true
+      - -config.expand-env=true
 
   backend:
     replicas: 0

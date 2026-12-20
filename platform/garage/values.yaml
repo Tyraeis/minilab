@@ -8,7 +8,7 @@ garage:
       size: 1Gi
     data:
       storageClass: longhorn-strict-local
-      size: 12Gi
+      size: 25Gi
 
   monitoring:
     metrics:

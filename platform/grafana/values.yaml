@@ -5,15 +5,15 @@ grafana:
     annotations:
       cert-manager.io/cluster-issuer: letsencrypt-prod
     hosts:
-    - &host grafana.ncraig.dev
+      - &host grafana.ncraig.dev
     tls:
-    - secretName: grafana-ncraig-dev-cert
-      hosts:
-      - *host
+      - secretName: grafana-ncraig-dev-cert
+        hosts:
+          - *host
   sidecar:
     dashboards:
       enabled: true
-      searchNamespace: prometheus
+      searchNamespace: ALL
     datasources:
       enabled: true
       searchNamespace: prometheus
@@ -47,14 +47,14 @@ grafana:
     dashboardproviders.yaml:
       apiVersion: 1
       providers:
-      - name: ''
-        orgId: 1
-        folder: ''
-        type: file
-        disableDeletion: false
-        editable: false
-        options:
-          path: /var/lib/grafana/dashboards/default
+        - name: ""
+          orgId: 1
+          folder: ""
+          type: file
+          disableDeletion: false
+          editable: false
+          options:
+            path: /var/lib/grafana/dashboards/default
   dashboards:
     default:
       trivy-operator-dashboard:

@@ -88,6 +88,16 @@ loki:
   compactor:
     replicas: 0
 
+  monitoring:
+    serviceMonitor:
+      enabled: true
+    rules:
+      enabled: true
+    alerts:
+      enabled: true
+    dashboards:
+      enabled: true
+
 alloy:
   controller:
     tolerations:

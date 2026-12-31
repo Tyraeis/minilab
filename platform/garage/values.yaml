@@ -13,6 +13,8 @@ garage:
   monitoring:
     metrics:
       enabled: true
+      serviceMonitor:
+        enabled: true
 
   garage:
     existingRpcSecret: garage-rpc-secret
